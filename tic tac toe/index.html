@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tic Tac Toe — Neon</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background glow -->
+  <div class="bg"></div>
+
+  <main class="app">
+    <header class="brand">
+      <h1>Tic <span>Tac</span> Toe</h1>
+      <p class="sub">Neon Edition</p>
+    </header>
+
+    <!-- Mode Screen -->
+    <section id="mode-screen" class="card visible">
+      <h2>Select Mode</h2>
+      <div class="btn-row">
+        <button id="btn-single" class="btn primary">Single Player (vs Bot)</button>
+        <button id="btn-multi" class="btn">Two Players</button>
+      </div>
+      <p class="hint">Tip: Single-player uses an unbeatable bot.</p>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game-screen" class="card">
+      <div class="top-row">
+        <button id="btn-back" class="btn ghost">← Back</button>
+        <div id="mode-label" class="mode-label"></div>
+      </div>
+
+      <div class="status">
+        <div id="turn-indicator" class="turn">X to move</div>
+        <div class="scoreboard">
+          <span>X: <strong id="score-x">0</strong></span>
+          <span>O: <strong id="score-o">0</strong></span>
+          <span>Draw: <strong id="score-d">0</strong></span>
+        </div>
+      </div>
+
+      <div id="board" class="board" role="grid" aria-label="Tic Tac Toe Board">
+        <!-- 9 cells -->
+        <button class="cell" data-idx="0" role="gridcell" aria-label="Cell 1"></button>
+        <button class="cell" data-idx="1" role="gridcell" aria-label="Cell 2"></button>
+        <button class="cell" data-idx="2" role="gridcell" aria-label="Cell 3"></button>
+        <button class="cell" data-idx="3" role="gridcell" aria-label="Cell 4"></button>
+        <button class="cell" data-idx="4" role="gridcell" aria-label="Cell 5"></button>
+        <button class="cell" data-idx="5" role="gridcell" aria-label="Cell 6"></button>
+        <button class="cell" data-idx="6" role="gridcell" aria-label="Cell 7"></button>
+        <button class="cell" data-idx="7" role="gridcell" aria-label="Cell 8"></button>
+        <button class="cell" data-idx="8" role="gridcell" aria-label="Cell 9"></button>
+      </div>
+
+      <div class="controls">
+        <button id="btn-restart" class="btn">Restart</button>
+        <button id="btn-clear-score" class="btn ghost">Clear Scores</button>
+      </div>
+    </section>
+
+    <!-- Result Overlay -->
+    <div id="overlay" class="overlay" aria-hidden="true">
+      <div class="overlay-card">
+        <h3 id="result-title">You Win!</h3>
+        <p id="result-sub">Nice moves.</p>
+        <div class="overlay-actions">
+          <button id="btn-play-again" class="btn primary">Play Again</button>
+          <button id="btn-change-mode" class="btn">Change Mode</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
